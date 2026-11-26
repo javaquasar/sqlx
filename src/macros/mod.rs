@@ -5,8 +5,8 @@
 ///
 /// ```rust,ignore
 /// # use sqlx::Connect;
-/// # #[cfg(all(feature = "mysql", feature = "_rt-async-std"))]
-/// # #[async_std::main]
+/// # #[cfg(all(feature = "mysql", feature = "_rt-tokio"))]
+/// # #[tokio::main]
 /// # async fn main() -> sqlx::Result<()>{
 /// # let db_url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
 /// #
@@ -24,7 +24,7 @@
 /// # Ok(())
 /// # }
 /// #
-/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-async-std")))]
+/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-tokio")))]
 /// # fn main() {}
 /// ```
 ///
@@ -80,8 +80,8 @@
 ///
 /// ```rust,ignore
 /// # use sqlx::Connect;
-/// # #[cfg(all(feature = "mysql", feature = "_rt-async-std"))]
-/// # #[async_std::main]
+/// # #[cfg(all(feature = "mysql", feature = "_rt-tokio"))]
+/// # #[tokio::main]
 /// # async fn main() -> sqlx::Result<()>{
 /// # let db_url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
 /// #
@@ -101,7 +101,7 @@
 /// # Ok(())
 /// # }
 /// #
-/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-async-std")))]
+/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-tokio")))]
 /// # fn main() {}
 /// ```
 ///
@@ -364,8 +364,8 @@ macro_rules! query_unchecked (
 /// `src/my_query.rs`:
 /// ```rust,ignore
 /// # use sqlx::Connect;
-/// # #[cfg(all(feature = "mysql", feature = "_rt-async-std"))]
-/// # #[async_std::main]
+/// # #[cfg(all(feature = "mysql", feature = "_rt-tokio"))]
+/// # #[tokio::main]
 /// # async fn main() -> sqlx::Result<()>{
 /// # let db_url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
 /// #
@@ -381,7 +381,7 @@ macro_rules! query_unchecked (
 /// # Ok(())
 /// # }
 /// #
-/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-async-std")))]
+/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-tokio")))]
 /// # fn main() {}
 /// ```
 #[macro_export]
@@ -440,8 +440,8 @@ macro_rules! query_file_unchecked (
 /// string:
 /// ```rust,ignore
 /// # use sqlx::Connect;
-/// # #[cfg(all(feature = "mysql", feature = "_rt-async-std"))]
-/// # #[async_std::main]
+/// # #[cfg(all(feature = "mysql", feature = "_rt-tokio"))]
+/// # #[tokio::main]
 /// # async fn main() -> sqlx::Result<()>{
 /// # let db_url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
 /// #
@@ -468,7 +468,7 @@ macro_rules! query_file_unchecked (
 /// # Ok(())
 /// # }
 /// #
-/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-async-std")))]
+/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-tokio")))]
 /// # fn main() {}
 /// ```
 ///
@@ -583,8 +583,8 @@ macro_rules! query_as (
 ///
 /// ```rust,ignore
 /// # use sqlx::Connect;
-/// # #[cfg(all(feature = "mysql", feature = "_rt-async-std"))]
-/// # #[async_std::main]
+/// # #[cfg(all(feature = "mysql", feature = "_rt-tokio"))]
+/// # #[tokio::main]
 /// # async fn main() -> sqlx::Result<()>{
 /// # let db_url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
 /// #
@@ -607,7 +607,7 @@ macro_rules! query_as (
 /// # Ok(())
 /// # }
 /// #
-/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-async-std")))]
+/// # #[cfg(any(not(feature = "mysql"), not(feature = "_rt-tokio")))]
 /// # fn main() {}
 /// ```
 #[macro_export]

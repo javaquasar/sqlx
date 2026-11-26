@@ -1,6 +1,7 @@
 // The no-arg variant is covered by other tests already.
 
 use sqlx::{Row, SqlitePool};
+use std::path::Path;
 
 const MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("tests/sqlite/migrations");
 
@@ -16,7 +17,8 @@ async fn it_gets_a_pool(pool: SqlitePool) -> sqlx::Result<()> {
     let db_name = db.get::<String, _>(2);
 
     assert!(
-        db_name.ends_with("target/sqlx/test-dbs/sqlite_test_attr/it_gets_a_pool.sqlite"),
+        Path::new(&db_name)
+            .ends_with(Path::new("target/sqlx/test-dbs/sqlite_test_attr/it_gets_a_pool.sqlite")),
         "db_name: {:?}",
         db_name
     );

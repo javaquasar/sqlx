@@ -1,4 +1,5 @@
 [workspace]
+resolver = "3"
 members = [
     ".",
     "sqlx-core",
@@ -39,15 +40,19 @@ authors = [
 # rust-version = "1.80.0"
 
 [package]
-name = "sqlx"
+name = "hydra-sqlx"
 readme = "README.md"
 documentation = "https://docs.rs/sqlx"
-description = "🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite."
-version.workspace = true
+description = "Temporary HydraCache fork of sqlx for Rust 1.88 registry compatibility"
+version = "0.8.6-hydra.1"
+rust-version = "1.88"
+repository = "https://github.com/javaquasar/sqlx"
 license.workspace = true
 edition.workspace = true
 authors.workspace = true
-repository.workspace = true
+
+[lib]
+name = "sqlx"
 
 [package.metadata.docs.rs]
 features = ["all-databases", "_unstable-all-types", "sqlite-preupdate-hook"]
@@ -108,8 +113,8 @@ _sqlite = []
 any = ["sqlx-core/any", "sqlx-mysql?/any", "sqlx-postgres?/any", "sqlx-sqlite?/any"]
 postgres = ["sqlx-postgres", "sqlx-macros?/postgres"]
 mysql = ["sqlx-mysql", "sqlx-macros?/mysql"]
-sqlite = ["_sqlite", "sqlx-sqlite/bundled", "sqlx-macros?/sqlite"]
-sqlite-unbundled = ["_sqlite", "sqlx-sqlite/unbundled", "sqlx-macros?/sqlite-unbundled"]
+sqlite = ["sqlx-macros?/sqlite", "_sqlite", "sqlx-sqlite/bundled"]
+sqlite-unbundled = ["sqlx-macros?/sqlite-unbundled", "_sqlite", "sqlx-sqlite/unbundled"]
 sqlite-preupdate-hook = ["sqlx-sqlite/preupdate-hook"]
 
 # types
@@ -130,16 +135,17 @@ bstr = ["sqlx-core/bstr"]
 [workspace.dependencies]
 # Core Crates
 sqlx-core = { version = "=0.8.6", path = "sqlx-core" }
-sqlx-macros-core = { version = "=0.8.6", path = "sqlx-macros-core" }
-sqlx-macros = { version = "=0.8.6", path = "sqlx-macros" }
+# HydraCache forks keep the upstream library names under hydra-* package names.
+sqlx-macros-core = { package = "hydra-sqlx-macros-core", version = "=0.8.6-hydra.1", path = "sqlx-macros-core" }
+sqlx-macros = { package = "hydra-sqlx-macros", version = "=0.8.6-hydra.1", path = "sqlx-macros" }
 
 # Driver crates
 sqlx-mysql = { version = "=0.8.6", path = "sqlx-mysql" }
 sqlx-postgres = { version = "=0.8.6", path = "sqlx-postgres" }
-sqlx-sqlite = { version = "=0.8.6", path = "sqlx-sqlite" }
+sqlx-sqlite = { package = "hydra-sqlx-sqlite", version = "=0.8.6-hydra.1", path = "sqlx-sqlite" }
 
 # Facade crate (for reference from sqlx-cli)
-sqlx = { version = "=0.8.6", path = ".", default-features = false }
+sqlx = { package = "hydra-sqlx", version = "=0.8.6-hydra.1", path = ".", default-features = false }
 
 # Common type integrations shared by multiple driver crates.
 # These are optional unless enabled in a workspace crate.
@@ -178,12 +184,11 @@ anyhow = "1.0.52"
 time_ = { version = "0.3.2", package = "time" }
 futures = "0.3.19"
 env_logger = "0.11"
-async-std = { workspace = true, features = ["attributes"] }
 tokio = { version = "1.15.0", features = ["full"] }
 dotenvy = "0.15.0"
 trybuild = "1.0.53"
 sqlx-test = { path = "./sqlx-test" }
-paste = "1.0.6"
+paste = { package = "pastey", version = "=0.2.3" }
 serde = { version = "1.0.132", features = ["derive"] }
 serde_json = "1.0.73"
 url = "2.2.2"
@@ -192,13 +197,13 @@ rand_xoshiro = "0.6.0"
 hex = "0.4.3"
 tempfile = "3.10.1"
 criterion = { version = "0.5.1", features = ["async_tokio"] }
-libsqlite3-sys = { version = "0.30.1" }
+libsqlite3-sys = { version = "=0.40.0" }
 
 # If this is an unconditional dev-dependency then Cargo will *always* try to build `libsqlite3-sys`,
 # even when SQLite isn't the intended test target, and fail if the build environment is not set up for compiling C code.
 [target.'cfg(sqlite_test_sqlcipher)'.dev-dependencies]
 # Enable testing with SQLCipher if specifically requested.
-libsqlite3-sys = { version = "0.30.1", features = ["bundled-sqlcipher"] }
+libsqlite3-sys = { version = "=0.40.0", features = ["bundled-sqlcipher"] }
 
 # Common lint settings for the workspace
 [workspace.lints.clippy]

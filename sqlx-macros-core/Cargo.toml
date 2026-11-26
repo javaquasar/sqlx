@@ -1,11 +1,12 @@
 [package]
-name = "sqlx-macros-core"
+name = "hydra-sqlx-macros-core"
 description = "Macro support core for SQLx, the Rust SQL toolkit. Not intended to be used directly."
-version.workspace = true
+version = "0.8.6-hydra.1"
+rust-version = "1.88"
+repository.workspace = true
 license.workspace = true
 edition.workspace = true
 authors.workspace = true
-repository.workspace = true
 
 [features]
 default = []
@@ -72,3 +73,6 @@ url = { version = "2.2.2" }
 level = "warn"
 # 1.80 will warn without this
 check-cfg = ['cfg(sqlx_macros_unstable)', 'cfg(procmacro2_semver_exempt)']
+
+[lib]
+name = "sqlx_macros_core"

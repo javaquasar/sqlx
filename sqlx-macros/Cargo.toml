@@ -1,13 +1,15 @@
 [package]
-name = "sqlx-macros"
+name = "hydra-sqlx-macros"
 description = "Macros for SQLx, the rust SQL toolkit. Not intended to be used directly."
-version.workspace = true
+version = "0.8.6-hydra.1"
+rust-version = "1.88"
+repository.workspace = true
 license.workspace = true
 edition.workspace = true
 authors.workspace = true
-repository.workspace = true
 
 [lib]
+name = "sqlx_macros"
 proc-macro = true
 
 [features]
