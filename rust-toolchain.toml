@@ -1,4 +1,5 @@
-# Note: should NOT increase during a minor/patch release cycle
+# HydraCache fork: matches the forked crates' rust-version (1.88).
+# Upstream pins 1.78 here; that toolchain cannot build crates that require 1.88.
 [toolchain]
-channel = "1.78"
+channel = "1.88"
 profile = "minimal"
